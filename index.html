@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>20 - 10</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #ffe6f0, #ffb6c1);
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      position: relative;
+    }
+
+    /* Trái tim đập phía sau */
+    .heart {
+      position: absolute;
+      width: 200px;
+      height: 180px;
+      background: rgba(255, 0, 80, 0.35);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-45deg);
+      animation: heartbeat 1.5s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 200px;
+      height: 180px;
+      background: rgba(255, 0, 80, 0.35);
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -100px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 100px;
+      top: 0;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1); }
+      50% { transform: translate(-50%, -50%) rotate(-45deg) scale(1.1); }
+    }
+
+    /* Chữ nổi bật */
+    h1 {
+      font-size: 3em;
+      color: #ffffff;
+      text-shadow: 0 0 10px #ff007f, 0 0 20px #ff80bf, 0 0 30px #ffb3d9;
+      z-index: 2;
+      margin: 0;
+      text-align: center;
+      position: relative;
+    }
+
+    p {
+      font-size: 1.4em;
+      color: #fff;
+      text-shadow: 0 0 8px #ff4da6, 0 0 15px #ff80bf;
+      text-align: center;
+      max-width: 90%;
+      z-index: 2;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    /* Bong bóng bay hai bên */
+    .bubble {
+      position: absolute;
+      bottom: -50px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      animation: rise 10s infinite ease-in;
+      z-index: 0;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+
+    /* Hình QR */
+    .qr {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: white;
+      padding: 10px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      z-index: 3;
+    }
+
+    .qr img {
+      width: 100px;
+      height: 100px;
+    }
+
+    /* Bông hồng hai bên */
+    .rose {
+      position: absolute;
+      width: 120px;
+      animation: bloom 4s ease-in-out forwards;
+      z-index: 1;
+      opacity: 0.9;
+    }
+
+    .rose.left {
+      bottom: 20px;
+      left: 20px;
+      animation-delay: 1s;
+    }
+
+    .rose.right {
+      bottom: 20px;
+      right: 20px;
+      animation-delay: 2s;
+    }
+
+    @keyframes bloom {
+      0% { transform: scale(0.2); opacity: 0; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.95; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; }
+      p { font-size: 1em; }
+      .rose { width: 80px; }
+      .qr img { width: 80px; height: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="heart"></div>
+
+  <h1>🌸 20 - 10 🌸</h1>
+  <p>💐Chúc các bạn nữ 20/10 thật vui và luôn được là chính mình,<br>vui vẻ, và hạnh phúc 💕</p>
+
+  <!-- Bông hồng hai góc -->
+  <img src="https://i.ibb.co/dm8rXvq/rose.png" class="rose left" alt="rose left">
+  <img src="https://i.ibb.co/dm8rXvq/rose.png" class="rose right" alt="rose right">
+
+  <!-- QR -->
+  <div class="qr">
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Happy20-10" alt="QR Code">
+  </div>
+
+  <script>
+    function createBubble() {
+      const bubble = document.createElement('div');
+      bubble.classList.add('bubble');
+      const size = Math.random() * 40 + 10 + 'px';
+      bubble.style.width = size;
+      bubble.style.height = size;
+      bubble.style.left = Math.random() > 0.5
+        ? (Math.random() * 10 + 5) + 'vw'
+        : (Math.random() * 10 + 85) + 'vw';
+      bubble.style.animationDuration = (Math.random() * 5 + 8) + 's';
+      document.body.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 10000);
+    }
+    setInterval(createBubble, 500);
+  </script>
+</body>
+</html>
